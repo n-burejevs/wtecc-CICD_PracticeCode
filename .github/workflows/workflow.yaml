@@ -1,0 +1,14 @@
+name: CI workflow
+on:
+# workflow starts every time somebody pushes to the main branch
+  push: 
+    branches: [main]
+  # triggered whenever the user makes a pull request on the main branch.
+  pull_request:
+    branches: [main]
+
+jobs:
+  #name: job-runner-for-ubuntu
+  build:
+    runs-on: [ubuntu-latest]
+    container: python:3.9-slim
